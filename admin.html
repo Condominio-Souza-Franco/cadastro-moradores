@@ -8,7 +8,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="css/admin.css?v=20261105A">
+  <link rel="stylesheet" href="css/admin.css?v=20261217A">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
   <link rel="shortcut icon" href="favicon/favicon.ico">
@@ -414,6 +414,39 @@
 
         <!-- Home do admin (some quando alguma página do menu está aberta). -->
         <div id="homeAdmin" class="home-admin">
+        <!-- Wi-Fi da portaria (js/admin-wifi.js): nome, senha e QR code à mostra; "Editar" para trocar. -->
+        <section id="cartaoWifi" class="cartao-wifi" aria-labelledby="tituloWifi">
+          <h2 id="tituloWifi" class="titulo-home">Wi-Fi da portaria</h2>
+          <div id="statusWifi" class="status"></div>
+          <div id="conteudoWifi" class="wifi-conteudo" hidden>
+            <div id="qrWifiAdmin" class="wifi-qr"></div>
+            <div class="wifi-dados">
+              <dl id="textosWifi" class="wifi-textos">
+                <dt>Rede</dt><dd id="redeWifiTexto"></dd>
+                <dt>Senha</dt><dd id="senhaWifiTexto"></dd>
+              </dl>
+              <form id="formWifi" class="wifi-form" novalidate hidden>
+                <label for="redeWifiCampo">Nome da rede<span class="required-star">*</span></label>
+                <input type="text" id="redeWifiCampo" maxlength="32" autocomplete="off" spellcheck="false">
+                <label for="senhaWifiCampo">Senha<span class="required-star">*</span></label>
+                <input type="text" id="senhaWifiCampo" maxlength="63" autocomplete="off" spellcheck="false">
+                <p class="wifi-dica">O QR code muda enquanto você digita, só como prévia. O <a href="kit.html" target="_blank" rel="noopener noreferrer">Kit de Boas-vindas</a> só muda ao salvar.</p>
+              </form>
+              <p id="atualizadoWifi" class="wifi-atualizado"></p>
+            </div>
+          </div>
+          <div id="acoesWifi" hidden>
+            <div id="acoesWifiLeitura" class="acoes-50">
+              <button type="button" id="btnEditarWifi">Editar</button>
+              <button type="button" id="btnImprimirWifi" class="btn-secundario">Imprimir cartaz</button>
+            </div>
+            <div id="acoesWifiEdicao" class="acoes-50" hidden>
+              <button type="button" id="btnCancelarWifi" class="btn-secundario">Cancelar</button>
+              <button type="submit" id="btnSalvarWifi" form="formWifi">Salvar</button>
+            </div>
+          </div>
+        </section>
+
         <!-- Seção recolhível (fechada por padrão). O histórico só é buscado ao abrir. -->
         <details id="historicoAdmin" class="card-historico">
           <summary><span>Últimas alterações cadastrais</span><b id="contadorHistorico" class="contagem-historico aguardando">…</b><button type="button" id="btnAtualizarHistorico" class="btn-atualizar-pendencias">Atualizar</button></summary>
@@ -468,9 +501,9 @@
   <script src="js/admin-auth.js?v=20261015C"></script>
   <script src="js/admin-desfazer.js?v=20261105A"></script>
   <script src="js/admin-badges.js?v=20261015B"></script>
-  <script src="js/data/FirebaseRepository.js?v=20261015G"></script>
-  <script src="js/data/GoogleSheetsRepository.js?v=20261015G"></script>
-  <script src="js/data/DataService.js?v=20261015G"></script>
+  <script src="js/data/FirebaseRepository.js?v=20261217A"></script>
+  <script src="js/data/GoogleSheetsRepository.js?v=20261217A"></script>
+  <script src="js/data/DataService.js?v=20261217A"></script>
   <script src="js/sessao-morador.js?v=20261010E" defer></script>
   <script src="js/sessao-admin-morador.js?v=20261009Z" defer></script>
   <script src="js/admin-fonte-dados.js?v=20261009Z"></script>
@@ -480,7 +513,9 @@
   <script src="js/admin-busca.js?v=20261009Z"></script>
   <script src="js/admin-historico.js?v=20261105B"></script>
   <script src="js/admin-pendencias.js?v=20261105A"></script>
-  <script src="js/admin-permissoes.js?v=20261009Z"></script>
+  <script src="js/admin-permissoes.js?v=20261217A"></script>
+  <script src="js/qrcode-wifi.js?v=20261217A"></script>
+  <script src="js/admin-wifi.js?v=20261217A"></script>
   <script src="js/admin-autorizacoes.js?v=20261015D"></script>
   <script src="js/admin-membros.js?v=20261105A"></script>
   <script src="js/admin-bloqueios.js?v=20261105B"></script>
@@ -493,7 +528,7 @@
   <script src="js/admin-visualizar-como.js?v=20261015C"></script>
   <script src="js/admin-pre-carga.js?v=20261010B"></script>
   <script src="js/admin-paineis.js?v=20261009Z"></script>
-  <script src="js/popup-links.js?v=20261010C"></script>
+  <script src="js/popup-links.js?v=20261217A"></script>
   <script src="js/sem-conectivos.js?v=20261009Z"></script>
 </body>
 </html>

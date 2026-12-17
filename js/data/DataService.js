@@ -152,7 +152,7 @@
     gerarRelatorioApartamentosPdfDrive: 25000
   };
 
-  var SOMENTE_FIREBASE = ["confirmarCodigoCpf", "listarPendencias", "obterMembros", "obterNotificacoes", "listarBloqueios", "listarAprovacoes", "decidirAprovacao", "estatisticas", "listarHistorico", "obterHistoricoCargos", "obterContadores", "salvarContador", "situacaoRelatorios"];
+  var SOMENTE_FIREBASE = ["confirmarCodigoCpf", "listarPendencias", "obterMembros", "obterNotificacoes", "listarBloqueios", "listarAprovacoes", "decidirAprovacao", "estatisticas", "listarHistorico", "obterHistoricoCargos", "obterWifi", "obterContadores", "salvarContador", "situacaoRelatorios"];
 
   function executarLeitura(nomeMetodo, args) {
     var modo = state.configuredSource;
@@ -460,6 +460,13 @@
     },
     salvarHistoricoCargos: function(itens) {
       return executarEscrita("salvarHistoricoCargos", [itens]);
+    },
+    // Wi-Fi da portaria (home do admin): { rede, senha, podeEditar }.
+    obterWifi: function() {
+      return lerComCacheAdmin("obterWifi", []);
+    },
+    salvarWifi: function(dados) {
+      return executarEscrita("salvarWifi", [dados]);
     },
     listarBloqueios: function() {
       return lerComCacheAdmin("listarBloqueios", []);
