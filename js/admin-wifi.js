@@ -1,8 +1,8 @@
 // ==========================================
 // WI-FI DA PORTARIA (home do admin)
 // ==========================================
-// Cartão na página inicial com o nome da rede, a senha e o QR code (js/qrcode-wifi.js), todos à
-// mostra. "Editar" troca os textos por campos; o QR code acompanha o que é digitado, e "Salvar"
+// Seção recolhível na página inicial (fechada por padrão, layout de "Últimas alterações cadastrais"),
+// com o nome da rede, a senha e o QR code (js/qrcode-wifi.js) à mostra quando aberta. "Editar" troca os textos por campos; o QR code acompanha o que é digitado, e "Salvar"
 // grava no servidor (fbSalvarWifi). Os mesmos dois textos aparecem no Kit de Boas-vindas (kit.html),
 // com o QR code gerado do mesmo jeito, então a troca vale para os dois lugares.
 // Quem vê: autorização "wifi"; quem edita: "wifiEscrever" (Síndico e Conselho, por padrão). As duas
@@ -165,9 +165,9 @@
     var html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Wi-Fi da portaria</title><style>' +
       "@page{size:A4;margin:18mm}body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#243447;text-align:center;margin:0}" +
       "h1{font-size:30pt;margin:0 0 4mm}p{font-size:14pt;margin:0 0 8mm;color:#43566b}" +
-      ".qr svg{width:120mm;height:120mm}.dados{margin:8mm auto 0;font-size:18pt;line-height:1.6}" +
-      ".dados b{display:inline-block;min-width:32mm;text-align:right;margin-right:4mm;color:#5f7287;font-weight:600}" +
-      ".dados span{font-family:Consolas,'Courier New',monospace;font-weight:700}</style></head><body>" +
+      ".qr svg{width:120mm;height:120mm}.dados{margin:6mm auto 0}.dados div{margin-top:5mm}" +
+      ".dados b{display:block;font-size:13pt;color:#5f7287;font-weight:600}" +
+      ".dados span{display:block;font-family:Consolas,'Courier New',monospace;font-size:28pt;font-weight:700;line-height:1.2;overflow-wrap:anywhere}</style></head><body>" +
       "<h1>Wi-Fi da portaria</h1><p>Aponte a câmera do celular para o código e toque em conectar.</p>" +
       '<div class="qr">' + qr + '</div><div class="dados"><div><b>Rede</b><span>' + escaparHtml(atual.rede) + "</span></div>" +
       "<div><b>Senha</b><span>" + escaparHtml(atual.senha) + "</span></div></div></body></html>";
