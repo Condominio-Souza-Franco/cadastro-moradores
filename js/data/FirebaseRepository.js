@@ -99,6 +99,12 @@
     salvarHistoricoCargos: function(itens) {
       return chamarBackend("fbSalvarHistoricoCargos", { itens: itens }, true);
     },
+    obterWifi: function() {
+      return chamarBackend("fbObterWifi", {}, true);
+    },
+    salvarWifi: function(dados) {
+      return chamarBackend("fbSalvarWifi", { dados: dados }, true);
+    },
     obterNotificacoes: function() {
       return chamarBackend("fbObterNotificacoes", {}, true);
     },

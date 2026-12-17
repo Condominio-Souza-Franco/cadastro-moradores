@@ -157,6 +157,24 @@
       .docs .doc:last-child:nth-child(odd) { grid-column: auto; }
     }
     .subtitulo { font-size: 0.92em; }
+    /* Wi-Fi da portaria: nome e senha com "Copiar senha"; QR code para outro celular ler pela câmera. */
+    .kit-wifi { margin: 0 0 18px; padding: 14px; border: 1px solid var(--borda); border-radius: 10px; background: var(--destaque-fundo); }
+    .kit-wifi h2 { margin: 0 0 8px; }
+    .kit-wifi-corpo { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 14px; align-items: center; }
+    .kit-wifi dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; margin: 0; }
+    .kit-wifi dt { color: var(--suave); font-size: 0.85rem; font-weight: 600; }
+    .kit-wifi dd { margin: 0; font-family: Consolas, "Courier New", monospace; font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
+    .kit-wifi .kit-btn { margin-top: 12px; }
+    .kit-wifi-copiado { min-height: 1.2em; margin: 6px 0 0; font-size: 0.8rem; color: #0b6a2f; text-align: center; }
+    .kit-wifi-qr { margin: 0; text-align: center; }
+    .kit-wifi-qr > div { width: 132px; height: 132px; border: 1px solid var(--borda); border-radius: 8px; background: #fff; overflow: hidden; }
+    .kit-wifi-qr svg { display: block; width: 100%; height: 100%; }
+    .kit-wifi-qr figcaption { margin-top: 6px; font-size: 0.72rem; line-height: 1.35; color: var(--suave); text-wrap: pretty; }
+    @media (max-width: 560px) {
+      .kit-wifi-corpo { grid-template-columns: 1fr; }
+      .kit-wifi-qr { display: flex; flex-direction: column; align-items: center; }
+      .kit-wifi-qr > div { width: 170px; height: 170px; }
+    }
     .kit-aberto-drive { margin-top: 18px; }
 </style>
 </head>
@@ -220,6 +238,24 @@
   </div>
 
   <section id="conteudoKit" hidden>
+    <!-- Wi-Fi da portaria: vem junto com o kit (só para quem abriu pelo CPF + data). Editado na home do admin. -->
+    <section id="kitWifi" class="kit-wifi" aria-labelledby="tituloWifi" hidden>
+      <h2 id="tituloWifi">Wi-Fi da portaria</h2>
+      <div class="kit-wifi-corpo">
+        <div>
+          <dl>
+            <dt>Rede</dt><dd id="kitWifiRede"></dd>
+            <dt>Senha</dt><dd id="kitWifiSenha"></dd>
+          </dl>
+          <button type="button" class="kit-btn" id="btnCopiarSenhaWifi">Copiar senha</button>
+          <p id="kitWifiCopiado" class="kit-wifi-copiado" role="status"></p>
+        </div>
+        <figure class="kit-wifi-qr">
+          <div id="kitWifiQr"></div>
+          <figcaption>Para conectar outro celular sem digitar: abra a câmera dele e aponte para este código.</figcaption>
+        </figure>
+      </div>
+    </section>
     <h2 id="tituloPrincipais">Documentos</h2>
     <div id="docsPrincipais" class="docs"></div>
     <div id="secoes"></div>
@@ -249,6 +285,7 @@
 <script src="js/progresso-overlay.js?v=20261010E"></script>
 <script src="js/sessao-morador.js?v=20261009Z"></script>
 <script src="js/pular-campo.js?v=20261009Z"></script>
+<script src="js/qrcode-wifi.js?v=20261217A"></script>
 <script>
   (function() {
     // O kit carregado fica só nesta aba (sessionStorage), para não pedir o CPF de novo ao recarregar.
@@ -350,6 +387,7 @@
             throw new Error((r && r.mensagem) || "Não foi possível atualizar.");
           }
           guardado.principais = r.principais; guardado.secoes = r.secoes; guardado.lidoEm = r.lidoEm;
+          if (r.wifi !== undefined) guardado.wifi = r.wifi;
           try { sessionStorage.setItem(CHAVE, JSON.stringify(guardado)); } catch (e2) {}
           mostrarKit(guardado);
         })
@@ -361,7 +399,46 @@
     }
     document.getElementById("btnAtualizarKit").addEventListener("click", atualizarKit);
 
+    // Wi-Fi da portaria: nome, senha e QR code (js/qrcode-wifi.js), com os textos que vêm do servidor.
+    function mostrarWifi(w) {
+      var caixa = document.getElementById("kitWifi");
+      var ok = !!(w && w.rede && w.senha && window.QrWifi);
+      caixa.hidden = !ok;
+      if (!ok) return;
+      document.getElementById("kitWifiRede").textContent = w.rede;
+      document.getElementById("kitWifiSenha").textContent = w.senha;
+      document.getElementById("kitWifiQr").innerHTML = window.QrWifi.svg(window.QrWifi.textoWifi(w.rede, w.senha), { rotulo: "QR code para conectar ao Wi-Fi " + w.rede });
+      document.getElementById("kitWifiCopiado").textContent = "";
+    }
+
+    // Copiar senha: API da área de transferência e, se ela não estiver liberada (navegador antigo ou
+    // dentro do popup), o jeito antigo com um campo escondido.
+    function copiarTexto(texto) {
+      function antigo() {
+        var campo = document.createElement("textarea");
+        campo.value = texto;
+        campo.setAttribute("readonly", "");
+        campo.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(campo);
+        campo.select();
+        campo.setSelectionRange(0, texto.length);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(campo);
+        return ok ? Promise.resolve() : Promise.reject(new Error("sem cópia"));
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(texto).catch(antigo);
+      return antigo();
+    }
+    document.getElementById("btnCopiarSenhaWifi").addEventListener("click", function() {
+      var aviso = document.getElementById("kitWifiCopiado");
+      copiarTexto(document.getElementById("kitWifiSenha").textContent)
+        .then(function() { aviso.style.color = ""; aviso.textContent = "Senha copiada. Abra o Wi-Fi do celular, escolha a rede " + document.getElementById("kitWifiRede").textContent + " e cole a senha."; })
+        .catch(function() { aviso.style.color = "var(--erro)"; aviso.textContent = "Não foi possível copiar. Toque e segure a senha acima para copiar."; });
+    });
+
     function mostrarKit(r) {
+      mostrarWifi(r.wifi);
       bloco.hidden = true;
       document.getElementById("conteudoKit").hidden = false;
       document.getElementById("atualizacaoKit").hidden = false;
@@ -485,7 +562,7 @@
 
   })();
 </script>
-<script src="js/popup-links.js?v=20261010C"></script>
+<script src="js/popup-links.js?v=20261217A"></script>
 <script src="js/sem-conectivos.js?v=20261009Z"></script>
 </body>
 </html>

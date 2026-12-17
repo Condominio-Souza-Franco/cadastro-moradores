@@ -11,7 +11,7 @@
     painelLinks: "drive", painelGabarito: "gabarito", painelMembros: "membros", painelNotificacoes: "notificacoes", painelBloqueios: "bloqueios"
   };
   var CLASSES_BODY = ["consulta", "editarCadastros", "aprovar", "historico", "dados", "drive",
-    "pendenciasEscrever", "historicoEscrever", "gabaritoEscrever", "membrosEscrever", "notificacoesEscrever", "bloqueiosEscrever", "dadosEscrever"];
+    "pendenciasEscrever", "historicoEscrever", "gabaritoEscrever", "membrosEscrever", "notificacoesEscrever", "bloqueiosEscrever", "dadosEscrever", "wifi", "wifiEscrever"];
 
   function permissoes() {
     return window.AdminAuth && window.AdminAuth.getPermissoes ? window.AdminAuth.getPermissoes() : null;
