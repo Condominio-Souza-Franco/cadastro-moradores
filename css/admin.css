@@ -3558,15 +3558,18 @@ details.como-funcionam-notificacoes[open] > summary::before { transform: rotate(
 /* ==========================================
    WI-FI DA PORTARIA (home do admin, js/admin-wifi.js)
    ========================================== */
-.cartao-wifi {
-  margin: 14px 0;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface-soft);
+/* Mesmo traço do menu (.menu-admin-divisor), acima das seções recolhíveis da home. */
+.divisor-home {
+  height: 1px;
+  margin: 0 0 12px;
+  background: linear-gradient(90deg, transparent, #cfdbe8 18%, #cfdbe8 82%, transparent);
 }
-.cartao-wifi .titulo-home { margin-bottom: 6px; }
+/* Recolhível com o layout de "Últimas alterações cadastrais" (.card-historico). */
+#cartaoWifi.card-historico { margin: 0 0 10px; }
+/* Mesma altura da barra de "Últimas alterações" (que tem o botão Atualizar). */
+#cartaoWifi > summary { min-height: 44px; box-sizing: border-box; }
 .cartao-wifi .status:empty { display: none; }
+.cartao-wifi .status:not(:empty) { margin-bottom: 8px; }
 .cartao-wifi [hidden] { display: none !important; }
 .wifi-conteudo {
   display: grid;

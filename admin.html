@@ -8,7 +8,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="css/admin.css?v=20261217A">
+  <link rel="stylesheet" href="css/admin.css?v=20261217B">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
   <link rel="shortcut icon" href="favicon/favicon.ico">
@@ -414,9 +414,12 @@
 
         <!-- Home do admin (some quando alguma página do menu está aberta). -->
         <div id="homeAdmin" class="home-admin">
-        <!-- Wi-Fi da portaria (js/admin-wifi.js): nome, senha e QR code à mostra; "Editar" para trocar. -->
-        <section id="cartaoWifi" class="cartao-wifi" aria-labelledby="tituloWifi">
-          <h2 id="tituloWifi" class="titulo-home">Wi-Fi da portaria</h2>
+        <!-- Traço igual ao do menu (separa os botões das seções recolhíveis da home). -->
+        <div class="divisor-home" role="separator" aria-hidden="true"></div>
+        <!-- Wi-Fi da portaria (js/admin-wifi.js): recolhível, fechado ao abrir; dentro, nome, senha e QR code à mostra e "Editar" para trocar. -->
+        <details id="cartaoWifi" class="card-historico cartao-wifi">
+          <summary><span>Wi-Fi da portaria</span></summary>
+          <div class="historico-conteudo">
           <div id="statusWifi" class="status"></div>
           <div id="conteudoWifi" class="wifi-conteudo" hidden>
             <div id="qrWifiAdmin" class="wifi-qr"></div>
@@ -445,7 +448,8 @@
               <button type="submit" id="btnSalvarWifi" form="formWifi">Salvar</button>
             </div>
           </div>
-        </section>
+          </div>
+        </details>
 
         <!-- Seção recolhível (fechada por padrão). O histórico só é buscado ao abrir. -->
         <details id="historicoAdmin" class="card-historico">
@@ -515,7 +519,7 @@
   <script src="js/admin-pendencias.js?v=20261105A"></script>
   <script src="js/admin-permissoes.js?v=20261217A"></script>
   <script src="js/qrcode-wifi.js?v=20261217A"></script>
-  <script src="js/admin-wifi.js?v=20261217A"></script>
+  <script src="js/admin-wifi.js?v=20261217B"></script>
   <script src="js/admin-autorizacoes.js?v=20261015D"></script>
   <script src="js/admin-membros.js?v=20261105A"></script>
   <script src="js/admin-bloqueios.js?v=20261105B"></script>
