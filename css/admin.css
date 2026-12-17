@@ -153,6 +153,17 @@ body {
   background: #f3f7fb;
 }
 
+/* "Kit de Boas-vindas" é um link com a cara dos botões Dados e Sair. */
+a.btn-sair {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif; /* a mesma dos <button> Dados e Sair */
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
